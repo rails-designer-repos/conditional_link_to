@@ -1,0 +1,10 @@
+<button command="show-modal" commandfor="upsell-dialog">Premium feature</button>
+
+<%= tag.dialog id: "upsell-dialog", closedby: "any" do %>
+  <h4>Upgrade required</h4>
+  <p>This feature is available on the <strong>Pro plan</strong> or higher.</p>
+
+  <div class="buttons">
+    <%= button_to "See plans", "#", method: :dialog %>
+  </div>
+<% end %>

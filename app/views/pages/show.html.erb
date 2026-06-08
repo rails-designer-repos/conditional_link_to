@@ -1,1 +1,32 @@
+<h1>allowed? Helper Examples</h1>
+<p>Toggle: <%= link_to "Allowed", "/?allowed=true" %> | <%= link_to "Denied", "/?allowed=false" %></p>
 
+<h2>Denied → hidden (default)</h2>
+<%= allowed? @allowed do %>
+  <%= link_to "Create project", "#" %>
+<% end %>
+
+<h2>Denied → redirect</h2>
+<%= allowed? @allowed, redirect_to: "https://railsdesigner.com" do %>
+  <%= link_to "Create project", "#" %>
+<% end %>
+
+<h2>Denied → render partial (string)</h2>
+<%= allowed? @allowed, render: "upsell" do %>
+  <%= button_to "Delete project", "#" %>
+<% end %>
+
+<h2>Denied → render partial (plain)</h2>
+<%= allowed? @allowed, render: { plain: "You shall not pass…" } do %>
+  <%= button_to "Delete project", "#" %>
+<% end %>
+
+<h2>Denied → render partial (html)</h2>
+<%= allowed? @allowed, render: { html: "You shall <b style='color:red'>not</b> pass…" } do %>
+  <%= button_to "Delete project", "#" %>
+<% end %>
+
+<h2>Denied → dialog</h2>
+<%= allowed? @allowed, render: :upsell_dialog do %>
+  <%= button_to "Premium feature", "#" %>
+<% end %>
